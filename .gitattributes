@@ -1,2 +1,4 @@
 * text=auto eol=lf
 *.pdf binary
+papers/three-equations/checks/*.jsonl -text
+papers/three-equations/checks/*.log -text

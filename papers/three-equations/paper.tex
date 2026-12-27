@@ -1,0 +1,507 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[margin=30mm,top=29mm,bottom=30mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{17,59,99}
+\usepackage[colorlinks=true,allcolors=ink,pdfauthor={Puniru}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\D}{\Delta}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\author{Puniru}
+\date{27 December 2026 \quad\textperiodcentered\quad Version 1.0}
+\hypersetup{pdftitle={Three equations and the small and large determinant regimes}}
+\title{Three equations and the small and large\\determinant regimes}
+\newcommand{\supplement}{\href{https://github.com/Puniru01/hilbert-bases-few-equations/tree/v1.1/papers/three-equations/proofs}{technical supplement}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We bound every real linear functional on a minimal nonnegative
+integer solution of three homogeneous equations by the largest
+absolute augmented minor divided by the index of the column lattice.
+We prove this for normalized maximal minors at most ten and for
+all sufficiently large normalized maximal minors. The first range
+uses a finite search. In the second range a concentration argument
+forces a frequently occurring column in any putative sequence of
+violations, while an analysis of the projected relations excludes it.
+The two ranges are not known to overlap.
+\end{abstract}
+
+\section{The two ranges}
+Let $A$ be an integer matrix of rank three with three rows. For a matrix
+$B$ write $\D(B)$ for the largest absolute minor using all its rows,
+zero if there are too few columns. Write $g(A)$ for the positive gcd
+of the three-row minors. An atom is a nonzero nonnegative integer
+vector $h$ with $Ah=0$ such that the only integer kernel vectors
+in $[0,h]$ are $0,h$. Set
+\[
+ D=\D(A)/g(A),\qquad M(x)=\D\binom A x/g(A).
+\]
+Thus $h$ records a minimal zero-sum sequence of columns. Each occurrence
+can be selected separately.
+
+\begin{theorem}\label{main}
+There exists an integer $T$ such that, whenever $D\le10$ or $D\ge T$,
+\[
+                   |xh|\le M(x)
+\]
+for every atom and every real row $x$. The assertion for $D\le10$
+is computer-assisted. No numerical value of $T$ is asserted.
+\end{theorem}
+
+The coefficient one is sharp. Take the three coordinate columns and
+the negative of their sum, with all multiplicities and tests one.
+Both sides equal four. Embedding the columns in a basis of the lattice
+they generate divides all relevant absolute determinants by $g(A)$,
+by Smith normal form, and preserves the integer kernel. We work in
+these coordinates. Changing signs of columns and corresponding test
+entries also proves the result for Graver elements, which are minimal
+in their orthant under coordinatewise comparison of absolute values.
+
+The ambient dimension of a cone and the rank of its equations play
+different roles. Henk, Kuhlmann and Weismantel \cite[p.~12]{HKW}
+formulated the weak Hilbert basis conjecture for inequalities.
+Kuhlmann and Xu \cite[Lemma~4(ii) and Appendix~A]{KX} gave a coordinate
+estimate for two equations and a counterexample to a conformal
+representation. A bound for a general linear combination requires
+controlling the whole test by one determinant maximum. The cofactor
+vectors in this interpretation may have either sign.
+We use the arbitrary-test result for two equations \cite{R2} and the
+dimension-five result for inequalities \cite{H5}. Neither alone
+bounds the number of distinct columns in a three-equation violation.
+
+This article and its \supplement{} form one preprint. The supplement
+contains the long proofs in Chinese. Codes such as S02 and S17 below
+are file identifiers there. Section~\ref{large} uses S17, including
+the cyclic group lemma S15. The finite computation does not use the
+large-determinant argument.
+
+\section{Reductions for the finite search}\label{small}
+
+If the support spans a space of dimension at most two, express it in
+a basis of the saturated lattice in its span. Apply \cite[Theorem~1]{R2}
+in rank two and its scalar prefix proof in rank one. Completing each
+test minor with independent external columns multiplies its absolute
+value by a positive integer. In rank zero the atom is a unit vector
+at a zero column, and any basis completes the test. Otherwise remove
+unused columns and merge equal columns using the multiplicity-weighted
+mean of their tests. Minimality is preserved, the test value is unchanged
+and each new augmented minor is an average of old ones. Write $D_0$
+and $M$ for the resulting maxima of absolute ordinary and augmented
+minors. Thus $D_0\le D$ and $M\le M(x)$. We do not require the
+remaining column lattice to have index one.
+
+For $n$ remaining columns take a lattice basis of the integer kernel
+as the columns of $U$. Write $h=Uv$. Then $v$ is an atom of the cone
+$Uw\ge0$. For a real row $c$, let $M_U(c)$ be the maximum absolute
+determinant of $c$ stacked with $\dim(v)-1$ rows of $U$.
+Complementary minors give
+\[
+ M_U(xU)=M/g(A_{\rm rem}),
+\]
+where $A_{\rm rem}$ is the remaining matrix. Indeed first express its
+columns in their lattice basis, split the resulting surjection onto
+$\Z^3$ by three integer columns, and complete $U$ by this splitting.
+Right multiplication by the resulting unimodular matrix reduces the
+three equation rows to $[0\ I_3]$. Completing an augmented minor
+by the complementary coordinate rows and expanding gives the formula.
+For $n\le8$ the cone has dimension parameter at most five, so
+\cite[Theorem~1 and Section~1]{H5} gives the desired inequality.
+We may assume $n\ge9$. No support column is zero.
+
+\subsection{A multiplicity cutoff}
+Choose a support column and transform it by unimodular row operations
+to $(a,0,0)^\top$, $a>0$. Let its multiplicity be $m$, write the
+remaining columns as $(-t_j,Q_j)^\top$ with $Q_j\in\Z^2$, and subtract
+a combination of equation rows to make the chosen test entry zero.
+Let $B$ be the largest absolute three-row minor after deletion of
+the chosen column. The remaining columns still span because of the
+positive relation. Partition their occurrences into minimal zero-sum
+blocks for $Q$. The label of a block $U$ is $t(U)=\sum_{j\in U}t_j$,
+and $x(U)$ is defined similarly. By \cite{R2} and expansion on the
+chosen column,
+\begin{equation}\label{block}
+ 0<|t(U)|\le B,\qquad |x(U)|\le M/a .
+\end{equation}
+A zero label would contradict minimality. Denote the positive labels
+by $b_1,\ldots,b_p$ and the negative ones by $-a_1,\ldots,-a_l$.
+The scalar sequence of $m$ copies of $a$, the $a_i$ and the $-b_j$
+is minimal zero-sum, by lifting whole blocks.
+
+For any such scalar sequence the product of the two list lengths
+is at most the common sum of either unsigned list. Indeed form the
+sums of two proper prefixes, one from each unsigned list, modulo
+the common sum. A collision with differences of opposite signs gives
+equal interval sums, and a collision with the same sign gives intervals
+adding to the common sum. Taking a complement in the latter case
+again contradicts minimality. Hence
+\begin{equation}\label{product}
+ (m+l)p\le\sum b_j\le Bp .
+\end{equation}
+If $l=0$ the positive labels form a minimal zero sum modulo $a$,
+so $p\le a$ by distinct proper prefix sums. This suffices by
+\eqref{block}. In particular, if $m\ge B-1$ the only case left is
+$l=1$, $m=B-1$ and all $b_j=B$.
+
+Here the $B$ positive scalar terms form a minimal zero sum modulo
+$B$. A list of length $B$ with this property repeats one generator.
+Its proper prefixes exhaust the group in every ordering, and swapping
+neighbors changes just one prefix. Thus $a_1=b\in[1,B-1]$,
+$a=b+kB$, $k\ge0$, and $p=a-k$. For $k\ge1$ there are at most $a$
+blocks in total. It remains to handle $a=b$, $p=a$.
+
+\subsection{The exceptional pair}
+Let $V$ be the negative block. Repartition any positive block $U$
+together with $V$ into minimal $Q$-zero sums. At least two blocks
+result. There is at most one negative label by \eqref{product}.
+If all are positive the full partition would have at least $a+1$
+positive labels and none negative, impossible modulo $a$.
+Thus equality still holds in \eqref{product}, forcing the same two
+labels $B,-a$. In particular no nonempty proper $Q$-zero sum of
+$H=U\cup V$ has label strictly between $0$ and $B$.
+
+We explain why the spans of $Q_U$ and $Q_V$ intersect trivially.
+For any subset use saturated lattice coordinates in its span.
+Test minors for $t$ on these coordinates are at most $B$ by completion.
+The row $y=t/B$ has value one on the positive block. By the
+rank-two equality theorem in S02, Section 1, in projected rank two,
+$y$ is integral on the integer kernel on $U$.
+In rank zero this is immediate. In rank one write the positive and
+negative entries as $a_i,-b_j$. The scalar prefix inequality is tight,
+since summing $a_i y_j+b_j y_i\le1$ over opposite pairs gives the
+common unsigned sum on the left. Thus all these pair expressions are
+one. Dividing by $a_i b_j$ and taking mixed differences shows that
+one side is constant, say $a_i=a'$. The other side has length $a'$
+by equality, so its entries repeat a generator modulo $a'$ by the
+prefix argument above. Shear to put all positive-side tests at zero.
+All negative-side tests are then $1/a'$, and on an integer relation
+the sum of their coefficients is divisible by $a'$.
+
+Let $R$ have as columns an integer kernel basis for $Q_H$, and put
+$c=y_H R$. Thus $M_R(c)\le1$ by complementary minors,
+$Rv=\one_U$ for an integer $v$, and $c$ is integral on the integer
+kernel of $R_V$.
+
+Use the adapted basis of B08, Section 1, so that
+$R_V=[0\ 0\ F]$, $c=(0,1,q)$ and every nonzero full minor of $F$
+has absolute value one. Write $k'$ for its column rank.
+The all-ones vector on $H$ lifts integrally and has test $1-a/B$,
+so $k'>0$ and $q$ is nonintegral. The cone $Fz\ge0$ is pointed and
+has a strictly feasible integer vector. Its primitive extreme rays
+have row values zero or one by cofactors, and generate the lattice
+as a group. Indeed subtract such a ray in the minimal face of a
+nonzero integral cone point to decrease the row sum. Every lattice
+point is a difference of cone points by strict feasibility.
+Some primitive ray therefore has nonintegral $q$-value.
+The lifting lemma B08, equation (30), gives a zero-one relation on
+$H$ with these ray values on $V$ and test strictly between zero and
+one. It must be the entire list. Thus the ray is strictly feasible,
+forcing $k'=1$. For $S_U,S_V$ the respective projected spans,
+\[
+ 1=k'=|V|-\dim S_V+\dim(S_U\cap S_V).
+\]
+Since $|V|>\dim S_V$, the intersection is trivial.
+
+In the two saturated spans the indicators of $U,V$ belong to the
+convex hulls of the signed cofactor vectors by separation and
+\cite{R2}, with the scalar and rank-zero cases as before. Hence
+\[
+ |B x(V)+a x(U)|=|t(U)x(V)-t(V)x(U)|\le M.
+\]
+Indeed substitute cofactor vectors in both slots. Complete the two
+lattice bases by external projected columns to a basis of the plane.
+Expanding the four-row determinant in these coordinates gives the
+bilinear expression, and returning to the original coordinates
+multiplies it by a nonzero integer in absolute value. Convexity gives
+the claim. Averaging over the $a$ positive blocks yields
+$|B x(V)+\sum_U x(U)|\le M$. Also $|\sum_U x(U)|\le M$ by
+\eqref{block}. Interpolating proves the desired estimate.
+Thus every violation must satisfy
+\begin{equation}\label{cut}
+                1\le h_i\le D_0-2\quad\text{for all }i .
+\end{equation}
+
+\section{The exhaustive calculation}\label{search}
+\subsection{Two more necessary tests}
+
+Each support type must have a positive multiple expressible as a
+subsum of the other types, with multiplicities respected. Otherwise,
+project as above and partition the labels modulo $a$ into minimal
+zero sums. Each part has total label a multiple of $a$. Zero violates
+minimality, and a negative multiple gives the excluded representation.
+Two or more positive parts allow the first to be balanced with fewer
+than $m$ copies of the chosen type. Thus there is only one part,
+with at most $a$ blocks, which suffices by \eqref{block}.
+In particular each open positive half-space through zero has at
+least two support types. The case of none is excluded by full rank
+and the positive relation.
+
+Also, writing $N=\sum h_i$, a triple $I$ satisfying
+\begin{equation}\label{triple}
+ N-\sum_{i\in I}h_i\le|\det A_I|
+\end{equation}
+proves the bound. Indeed the left side is positive. Shear the test
+to vanish on the basis $I$. Each remaining entry is bounded in
+absolute value by $M/|\det A_I|$.
+
+\subsection{Representatives and recursion}
+Put $d=D_0$. By \eqref{cut} only $3\le d\le10$ remain.
+Choose a maximal basis $B_0$ and replace the columns by
+$X_i=dB_0^{-1}A_i$. They lie in the integral cube $[-d,d]^3$ and
+include $de_1,de_2,de_3$. Triple determinants are multiplied in
+absolute value by $d^2$. Modulo $d$ the image of the entire ambient
+lattice has order $d$, since the kernel is $B_0\Z^3$.
+We enumerate all order-$d$ subgroups of $(\Z/d)^3$ up to coordinate
+permutations. Starting at zero, adjoin one element at a time, keeping
+subgroups of order dividing $d$. This includes a generating chain
+for every target. Lift every class into the cube, excluding zero
+and the negatives of the three basis columns, which would close
+a proper zero sum. A residue with $z$ zero coordinates has
+$3^z2^{3-z}$ lifts before exclusions.
+
+Start with one copy of each basis column. Maintain a zero-sum-free
+prefix of sum $v$, with its multiplicities, available types and all
+subset sums. Impose \eqref{cut} and the determinant cap $d^3$ in
+the new coordinates. If $-X_i$ is a subset sum, adding $X_i$ is
+possible only as the last step with $X_i=-v$. In that case no
+proper subset already sums to $v$ since its complement would sum to
+zero. Process all such terminals and remove all closing types before
+further branching.
+
+Any completion must use a type with $v\cdot X_i<0$. For a nonzero
+normal to two present types, each side still having fewer than two
+distinct types needs a new type on that side. A negative prefix
+value requires some further positive term. Each of these conditions
+specifies a set that must be hit. Branch on a shortest such set,
+removing earlier siblings from the available types in each later
+branch. Each completion has a unique earliest hit. Newly introduced
+types impose all new triple constraints on future choices. A node
+with fewer than nine possible distinct types can be discarded.
+
+For each available type start with room $m_i=d-2-h_i$ using its
+current count. If $-lX_i$ is a subset sum, $2\le l\le m_i$, lower
+the room to $l-1$, or to $l$ when $v+lX_i=0$. A query outside the
+safe encoding range is omitted. For an oriented pair normal $u$ with
+$uv<0$, the sum of $m_i uX_i$ over available positive types must be
+at least $-uv$. If removing the largest contribution makes it
+smaller, that type is mandatory. The partial sum less its largest
+term is nondecreasing, permitting early termination of this test.
+
+\subsection{Exact subset sums and results}
+The driver chooses three independent integer rows annihilating the
+residue subgroup modulo $d$. Evaluating them on $X_i$ and dividing
+by $d$ gives integral coordinates $T_i$. Encode a vector $t$ as
+$t_0+b_0(t_1+b_1t_2)$. For a membership query the difference between
+a possible subset sum and the target is strictly smaller in absolute
+value than the radix in each of the first two coordinates. Successive
+reduction modulo the radices makes the test exact. The code enlarges
+the radices and rebuilds the bit set when the accumulated absolute
+coordinates plus the largest next term would reach a radix.
+
+The offset is the sum of the absolute values of negative codes. Adding
+a term takes the bitwise union with a shift by its absolute code and
+updates the offset. At a terminal, every coordinate of a subset sum
+is bounded by half the corresponding total absolute coordinate, by
+taking complements. This gives safe limits for testing $kT_i$ with
+$k>h_i$. Such a sum exists precisely when other types can supply a
+positive multiple of $T_i$, by adding or deleting copies of type $i$.
+The driver chooses rows in order of nondecreasing $\ell^1$ norm.
+As all cube vertices are candidates, the three coordinate maxima
+equal these norms. The last maximum, \texttt{maxz}, thus bounds all
+three. Since $T_i$ is nonzero and integral, any feasible $k$ is at
+most $60\,\texttt{maxz}$ at depth at most 120, even if the last
+coordinate vanishes. The initial limit $120\,\texttt{maxz}$ is safe.
+
+The implementation uses three 64-bit words for type sets. Depth,
+allocation, divisibility and range checks fail with nonzero exit status.
+A nonterminal requiring expansion at depth 120 aborts. Absolute codes
+times 120 are checked below $1.2\cdot10^9$, and terminal query codes
+below $6\cdot10^8$. Triple products are bounded by $6d^3$, and the
+capacity sum uses at most 192 terms with multiplicity at most eight.
+No resource limit serves as a proof of exclusion.
+
+\begin{center}
+\small
+\begin{tabular}{r|r r r r r}
+$d$ & Orbits & Nodes & Label 0 & Label 1 & Max.\ depth\\\hline
+3 &5&385&0&0&7\\
+4 &12&5\,333&0&0&10\\
+5 &9&21\,403&1\,354&0&14\\
+6 &23&257\,383&25\,469&0&18\\
+7 &15&1\,016\,153&299\,786&45&24\\
+8 &42&9\,414\,963&2\,247\,743&1\,064&32\\
+9 &32&34\,631\,149&11\,283\,602&4\,324&39\\
+10&47&220\,514\,968&54\,246\,472&19\,949&54\\\hline
+Total&185&265\,861\,737&68\,104\,426&25\,382&54
+\end{tabular}
+\end{center}
+After the support and half-space filters, label 0 records failure of
+the positive-multiple condition, and label 1 records \eqref{triple}.
+Any remaining terminal is printed and aborts the search. None remained.
+This proves the small range subject to the computation.
+The \href{https://github.com/Puniru01/hilbert-bases-few-equations/tree/v1.1/papers/three-equations/checks}{reproduction package}
+contains the C search, driver, checker and logs. Hermite form enumeration
+checks the subgroup list. A second C implementation shares parts of
+the code and agrees on the terminal statistics for 177 common orbits.
+Earlier Python logs cover 126 orbits. Checking logs alone does not
+repeat the search.
+
+\section{Why violations cannot escape to infinity}\label{large}
+
+We give the reduction and the precise estimate that closes it.
+The detailed arguments for the estimates in this section are in the
+\supplement{}. Its notation is local to each file.
+Suppose there were violations with $D\to\infty$ after normalization.
+On a maximal basis subtract the equation rows from the test to make
+it vanish there, then rescale and orient it so the augmented maximum
+is $D$ and $xh>D$. By expansion on this basis $|x_i|\le1$, so
+$N>D$. Again remove unused columns and average equal types. Their
+determinant scale $\Delta$ is comparable with $D$, by the length
+bound below. Subtract a row combination to make the test vanish on
+a maximal basis of this support and rescale to have augmented
+maximum $\Delta$ and $xh>\Delta$.
+
+\subsection{Concentration and the rank of frequent columns}
+In maximal basis coordinates all columns lie in $[-1,1]^3$ in a
+lattice consisting of $\Delta$ cosets of $\Z^3$. A bounded partial
+sum ordering and minimality give $N=O(\Delta)$. Moreover in decreasing
+multiplicity order, for $b\ge2$,
+\[
+ \sum_{i>3^{b-1}}h_i\ll b^4 2^{-b}\Delta .
+\]
+Indeed remove disjoint groups of $b$ terms having distinct subset
+sums until the remaining distinct types are signed sums of fewer than
+$b$ terms. Order the group totals and remaining singletons by a
+Steinitz ordering. Translate the nonempty proper subset sums inside
+each group by the preceding partial sum. They all lie in a cube of
+radius $O(b)$ and a collision would give a proper zero sum. There
+are at most $O(b^3\Delta)$ such points. See T03, Section 2,
+and the block argument in \cite{AFTD}.
+
+Pass to a subsequence on which $xh/\Delta$ and, at every fixed
+position, $h_i/\Delta$, the maximal basis coordinates and the test
+entry converge (pad by zeros). Each fixed initial segment of positive
+limiting multiplicities may be assumed to have constant rank
+eventually. At least one type has a positive limit,
+and its column is nonzero. Let $d$ be the maximum of these eventual
+ranks, so $1\le d\le3$. The projected rank $s=3-d$ is at most two.
+This is where the three-equation hypothesis enters.
+
+T03, Sections 3--6, and S17, Section 2, give $xh/\Delta\to1$ using
+the exact bound in projected rank at most two. In maximal basis
+coordinates the frequent columns either retain rank $d$ in the limit
+or lose exactly one dimension. In the first case T04, Sections 2--4,
+lifts the remaining blocks using the limiting feasible unimodular bases.
+The total test error is absorbed by the actual deficit on those bases,
+giving $xh\le\Delta$ eventually. Merely passing to a limit in the
+ratio would not give this contradiction.
+
+\subsection{The lost dimension and the remainder estimate}
+In the second case T05, Section 1, and S17, Section 2, yield finitely
+many frequent types. In integral coordinates their columns are
+$(A_0 W_j,0)$, where $A_0$ is a nonsingular integer $d$ by $d$
+matrix and the $W_j$ are fixed integral vectors. The remaining
+occurrences form a list $T'$ of length $o(\Delta)$, with columns
+$(A_0 a_i,Q_i)$. Put
+\[
+ g=|\det A_0|,\qquad K=\Delta/g,\qquad \rho=\Delta(Q)=o(K),
+ \qquad G=A_0^{-1}\Z^d/\Z^d .
+\]
+The empty projection has determinant one. Choose an optimal dual vertex
+$\lambda$ for maximizing the frequent test at fixed vector sum in
+the $W$ coordinates. Let $S$ be the sum, over frequent occurrences,
+of the nonnegative slacks $\lambda W_j-x_j$. For $i\in T'$ put
+$y_i=(x_i-\lambda a_i)/K$. The relation on the entire sequence gives
+\begin{equation}\label{Y}
+ Y=\sum_{T'}y_i=(xh+S)/K>g+S/K .
+\end{equation}
+
+Partition $T'$ first into minimal projected zero sums and then into
+minimal zero sums of their classes in $G$. The first blocks have
+absolute $y$-value at most one and length $O(\rho)$, and the second
+contain at most $g$ first blocks. S17, Sections 3--4, uses integral
+lifting into the frequent columns to exclude intermediate test sums.
+One can select disjoint positive blocks $P_j$ as there, with total
+deficit $D_0'=\sum_j(1-y(P_j))\ge0$. The required remainder estimate
+is S17, equation (7),
+\begin{equation}\label{remainder}
+ Y\le g-D_0'+o(1)D_0'+o(1)S/K .
+\end{equation}
+For clarity, its proof uses the following cases.
+\begin{itemize}
+\item S17, Sections 5--6, contracts positive circuits using S05, and
+proves the estimate for bounded $\rho$ using equality integrality.
+\item For unbounded $\rho$, a second normalization is made inside a
+reference projected block. Section 7 treats preserved rank. Section 8
+settles the remaining one-dimensional projection using S15.
+\item For a two-dimensional projection losing rank, Sections 9--11
+apply the already established lower-rank argument inside that block.
+Sections 12--14 construct the last lifting basis for a bounded final
+projection or for either rank behavior of an unbounded one.
+In Section 14 the second use of S15 takes the entire cyclic group,
+including the residual index. Its positive balancing terms may be
+pairs of occurrences.
+\end{itemize}
+The errors in \eqref{remainder} are relative to the two actual
+nonnegative deficits. For sufficiently late terms their coefficients
+are less than one in absolute value. This contradicts \eqref{Y},
+even if both deficits vanish. Thus no unbounded sequence of
+violations exists, proving the second assertion of Theorem~\ref{main}.
+The argument does not evaluate the intervening finite range of $D$.
+
+\newpage
+\section*{Comparison with a weighted asymptotic bound}
+Yang \cite[Theorem~3.1]{Y} bounds a normalized weighted sum for a
+minimal zero-sum sequence by a maximal augmented determinant plus
+$o(1)$ when the projected lattice has covering radius tending to zero.
+Here growth of the determinant alone does not ensure that hypothesis
+in maximal basis coordinates. For instance, adjoining $(1/D,0,0)$
+to $\Z^3$ increases the number of cosets to $D$ while leaving the
+spacing in the other coordinates unchanged. Even when the covering
+radius tends to zero, a positive error tending to zero would allow a
+sequence of strict violations with ratio tending to one. The relative
+errors in \eqref{remainder} address this last issue.
+\section*{Research disclosure}
+AI tools assisted with the derivation, literature comparisons,
+internal checks and writing. This preprint has not undergone external
+peer review or formal verification.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{HKW}
+M.~Henk, S.~Kuhlmann and R.~Weismantel,
+\emph{On lattice width of lattice-free polyhedra and height of Hilbert bases},
+\href{https://doi.org/10.1137/21M145416X}{SIAM J. Discrete Math. \textbf{36} (2022), no.~3}.
+Page references are to \href{https://arxiv.org/abs/2110.02893}{arXiv:2110.02893}.
+\bibitem{KX}
+S.~Kuhlmann and L.~Xu, \emph{Sharp proximity bounds for integer programs with few rows},
+\href{https://arxiv.org/abs/2611.14052}{arXiv:2611.14052} (2026).
+\bibitem{H5}
+Puniru, \emph{The weak Hilbert basis conjecture in dimension five},
+\href{https://github.com/Puniru01/weak-hilbert-basis-higher-dimensions/tree/v1.0/papers/dimension-five}{preprint, version 1.0} (2026).
+\bibitem{R2}
+Puniru, \emph{A sharp determinant bound for Hilbert bases with two equations},
+\href{https://github.com/Puniru01/hilbert-bases-few-equations/tree/v1.0/papers/two-equations}{preprint, version 1.0} (2026).
+\bibitem{AFTD}
+AFTD, OP-197,
+\href{https://rainwangphy.github.io/aftd-platform/blog/2026-12-13-op-197-3/}{online research note on the asymptotic upper bound for the planar square},
+13 December 2026.
+\bibitem{Y}
+W.~Yang, \emph{Long minimal zero-sum sequences in discrete Euclidean
+balls}, \href{https://hexagonmath.org/2612.05522v1}{Hexagon:2612.05522v1},
+21 December 2026.
+\end{thebibliography}
+\end{document}

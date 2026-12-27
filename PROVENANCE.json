@@ -1,31 +1,103 @@
 {
-  "title": "A sharp determinant bound for Hilbert bases with two equations",
+  "title": "Hilbert bases with few equations",
   "author": "Puniru",
-  "version": "1.0",
+  "version": "1.1",
   "date": "2026-12-27",
-  "origin": "Weak Hilbert basis project, rounds 1 and 2",
   "archived_project_sha256": "a3591e526ee0c18b1bda1bcc292083188a41b25bbfa0a1cff5c29f260fc797e6",
-  "theorem_map": {
-    "Theorem 1": "Section 3, using the prefix bounds of Section 2",
-    "Corollary 2": "Section 4",
-    "Lemmas 3 and 4": "Section 2",
-    "Proposition 5": "Section 3"
-  },
-  "internal_sources_sha256": {
-    "R2-01": "9990aef07348efcbcd7458468d04921a17baeac25c6810a72bf94fd54d471020",
-    "R2-02": "848402735768fa1ba27f96e649b2d64bbd191ae78f2d63e87fe88de49088acb8",
-    "R2-03": "baee2b550928e64ec3e337a8813c371f2e0350c8abc4f54f98e3786139b3bfb5",
-    "R2-04": "5ef718d03ced70b562d1b2bcb87f559bbc584a665f30d00261960a1373a4a5d0"
+  "papers": {
+    "two-equations": {
+      "title": "A sharp determinant bound for Hilbert bases with two equations",
+      "author": "Puniru",
+      "version": "1.0",
+      "date": "2026-12-27",
+      "origin": "Weak Hilbert basis project, rounds 1 and 2",
+      "archived_project_sha256": "a3591e526ee0c18b1bda1bcc292083188a41b25bbfa0a1cff5c29f260fc797e6",
+      "theorem_map": {
+        "Theorem 1": "Section 3, using the prefix bounds of Section 2",
+        "Corollary 2": "Section 4",
+        "Lemmas 3 and 4": "Section 2",
+        "Proposition 5": "Section 3"
+      },
+      "internal_sources_sha256": {
+        "R2-01": "9990aef07348efcbcd7458468d04921a17baeac25c6810a72bf94fd54d471020",
+        "R2-02": "848402735768fa1ba27f96e649b2d64bbd191ae78f2d63e87fe88de49088acb8",
+        "R2-03": "baee2b550928e64ec3e337a8813c371f2e0350c8abc4f54f98e3786139b3bfb5",
+        "R2-04": "5ef718d03ced70b562d1b2bcb87f559bbc584a665f30d00261960a1373a4a5d0"
+      }
+    },
+    "three-equations": {
+      "title": "Three equations and the small and large determinant regimes",
+      "version": "1.0",
+      "theorem_map": {
+        "Theorem 1, small range": "Sections 2–3, proofs/S02 and B08, checks/README.md",
+        "Theorem 1, large range": "Section 4 and proofs/S17, with dependencies in proofs/README.md"
+      },
+      "internal_sources_sha256": {
+        "S17": "e88ae85f52f99c466acea43bd9140fe9da58c3cae2e98d611c3807a5278f0c6b",
+        "S15": "a39d39079491da60e0b8c4806586b260d3f33d1047a073ba42349968b5eb8303",
+        "S05": "6bf70d1683d2f42fdd7888282398278da2c85ac28f1b3a79a498e6cd00528580",
+        "T03": "aa9729fdc1f04f84a8680b2c55b28c929f40f2bab741735fc7059344e745c17b",
+        "T04": "9d9b0614a6b4e83bc814cb20a837496d4e605f096c3e6a210d0a30960cd9a095",
+        "T05": "fad5234764499391b4fd445aac7aff50d8768fb355548cf5aef28ce05e6c2718",
+        "T07": "6210ac572659aa9440acc3d0b0ef3767f5765f70c08a7ec31c4fa9bbe6d1ca4f",
+        "T09": "c2b60a38dd0f5f2993f2f09abda7225272c8588deeac2e00dd6858769c47c292",
+        "S02": "f242744eb1992e7b177cf902b7adea546cc8aee1a04bdc6abf6ed8e51093d1be",
+        "B08": "f679bdfe1e5e6120f0724494bb28ec6d495c931182f8201cac83274a011c5df1",
+        "B26": "7dc890aa65485e362bf732360eabe4ab6fb27e4c2ef49e4b1b1c93a30a6b20ee",
+        "T01": "5ef718d03ced70b562d1b2bcb87f559bbc584a665f30d00261960a1373a4a5d0",
+        "T06": "e23317adb50423122edefe6851233ed1fdc7ffee2f88f3f52e5c95847cac80ec",
+        "T08": "b9a4d453c48ad8934ab30bd22882fcbf90f6d0a7d9aa28fabe7099c2808b166d",
+        "T20": "9990aef07348efcbcd7458468d04921a17baeac25c6810a72bf94fd54d471020",
+        "A01": "6a4b28464cfa433efc33d4ecc45ccced671aef1674642f55bed0e5fb0ab48bbb"
+      }
+    }
   },
   "published_files_sha256": {
-    "README.md": "8b0deb8757edc870204db757fa8603e85966fb32a1ac20b1e5653e2f3bbcac20",
-    "verification/README.md": "cfdb35f24942e19747d48e794eb5bcd90268c2586213a0dab01b5715d99be302",
-    "papers/two-equations/paper.tex": "178ac601574b3282adbb447f0fecc4e38d7d18e1d34c01e2c12b51ab10800c82",
-    "papers/two-equations/paper.pdf": "5bfb79e3079875b2b9b20b532d8f3ccc304a5865d7fe03bb6ece579941a0fc4f",
-    "CITATION.cff": "b7970db67c85d33f26f60a59c1b949504361c5490d232ab14afda2dce92c2bc7",
-    "CITATIONS.md": "c81edbef5e7548f61f5ae9d8e25d733cdebd5499559056459c3e43fda4c6c678",
-    "CHANGELOG.md": "46e0bfdddf86cb16bd135d6c2625a6e0ddbd612c035ae5d90e64a703a40cf1d3",
+    ".gitattributes": "acecc15511f4837d37733dc169a690c04120fb5a99ed0c66d7265d35e2433ca7",
     ".gitignore": "ddef9811c48480c171406672e9364b88356f25b179bd5ab6f67c46d7e8d0d745",
-    ".gitattributes": "3131783d82f971e1a661deab7c0888410a6cdf225968b5a0989816e70a1878c6"
+    "CHANGELOG.md": "6c45c1c73cdea542b5d939e52640d259ab9495a690c6f8541ecb58014931d6ce",
+    "CITATION.cff": "933d4869638fb775fe0ee3f227a8c3fe6e88184d3d603ef95c37c3a2e5ebceb9",
+    "CITATIONS.md": "2c3c887a757bf58cfc6d76e1bc919d7f062978f1bdc61529aa46516ce37b816a",
+    "README.md": "449f01f75d73ad751142b852004023f6db9a5ebc1602d75cef09c1f81a19ca93",
+    "papers/three-equations/checks/README.md": "89f1d4fe682ec4a760829c29fcbdd7f00e7668bb4624b5d3a6099f4a5aee2074",
+    "papers/three-equations/checks/capacity_D10_end.jsonl": "bc09d226b344e856f43b74b4d4e5eda75fad1e15a51aac31fb5a12a3188cb30e",
+    "papers/three-equations/checks/capacity_D10_start.jsonl": "60c500cb23c4f191af8650b5264b35f9772def6ee6067f7301f83845a8709cfc",
+    "papers/three-equations/checks/capacity_D3_D9.jsonl": "6119b08b4db5540cc13f5eb4269524817634b3063223fef75981f91a7ffed69e",
+    "papers/three-equations/checks/capacity_trial3.jsonl": "2fcdda1d736edf67b887d8801104dc5f5dda1a741eb2bc227d0c05f56f372e76",
+    "papers/three-equations/checks/check_capacity_logs.py": "ac59c350e1a9b684ce20f8c2e926f23b2a651b1782f8af9f8c0d361a6da42752",
+    "papers/three-equations/checks/planes_D10_head.jsonl": "f970582255efa1dcb9bb68478c801e41ee1d6cd0d6eb72446091dc7f9702193a",
+    "papers/three-equations/checks/planes_D10_tail.jsonl": "5010e172ab0f909e1287f7dec2b787c2b045398f92bedd121b3f8374aeb3060c",
+    "papers/three-equations/checks/planes_D3_D8.jsonl": "288d827b3b14a79e55d2c526195afa2d11638498d8cb5eba02fd6250413d434f",
+    "papers/three-equations/checks/planes_D9_head.jsonl": "f497a8bce6cbe48b195758ae575cb9ca2d2e7911600d1d4bc442fe8cec56985b",
+    "papers/three-equations/checks/planes_D9_tail.jsonl": "ba5ca799d10d5cbc6887159d9ec4cccf53723853b0cb9ad75768b736e600979c",
+    "papers/three-equations/checks/rank3_capacity.c": "fc5562412cf4edeafb8e91b0c7b8c455cf84c85d658ce84abb919b7ac27f53be",
+    "papers/three-equations/checks/rank3_planes.c": "f7503be83692cddc30c1da365a5f7432947d4ccd7170d3587aecfe49bd43ebcc",
+    "papers/three-equations/checks/rank3_planes.py": "72ecdfdeea5a798df4f50ffcd8a21461faeb5355c54f6a2053d46a148546ebdc",
+    "papers/three-equations/checks/rank3fast2_D9.log": "8e70ed581a8a0886780775fb88ab5fa7945f452439a620c463215f2afb38bb20",
+    "papers/three-equations/checks/rank3verify.py": "c162406ac5176764725f7668b9be467bd34b53e8505a5bed4e618e8932e5f612",
+    "papers/three-equations/checks/rank3verify_D3_D7.log": "643b41e6c793ad758fec0c7fd495ed0726e62225b22f99a4817449ce7dfdb964",
+    "papers/three-equations/checks/rank3verify_D8.log": "52e0e58f97d921e1a49feee7b54ec8bbe46b8dfaa094cc02e907ae8124b48cad",
+    "papers/three-equations/paper.pdf": "1496a5d51a7a483f972186bba8180b0efae718362cea377de32a256697616ef9",
+    "papers/three-equations/paper.tex": "1423ee1eaf2ce69bacbc0480e2caa0ccf9571f6c157cf0643680ab2ced719bc4",
+    "papers/three-equations/proofs/A01.md": "677ffd387218560ee99637f5d9ebb7534f010808401b32c4f654f6950c1a6cc7",
+    "papers/three-equations/proofs/B08.md": "535ba9b64448a30e8d6b6ad1aab6a37f06d249a7625fe26b034e46d571672cd2",
+    "papers/three-equations/proofs/B26.md": "9e00dec8c32a5bc4cbcc64a2b60e7c3fc4510d465f096b7139a441a2e963d092",
+    "papers/three-equations/proofs/README.md": "c747bccc31ecaa591098198bd3c44c3bea4e57ac4e37140dee39e40bc9de5482",
+    "papers/three-equations/proofs/S02.md": "c1be77d264cfaa2e5224ed820e1166974fe3c1c8251e3b7f288f84e9dd08a744",
+    "papers/three-equations/proofs/S05.md": "a10cf8635fd733d6d28069446eea78f7e9ed28f377534e38d76289a982e8b352",
+    "papers/three-equations/proofs/S15.md": "c6fc680d4a8c7524a5a4686efe2618712c93bce803a4b8e6f965199554a52a19",
+    "papers/three-equations/proofs/S17.md": "161f683313300f35477b73b4e23012f19f9354e73a143b3f17fb39eb84ac0ff0",
+    "papers/three-equations/proofs/T01.md": "cea5835977b53500e0c81bcd158f8e5d06d39d5adf6b85a08f74deaa6ff5f21d",
+    "papers/three-equations/proofs/T03.md": "37195f94f44c8aef7135491d4fb5071533ea988b670c1efc64c69df9d6511f4d",
+    "papers/three-equations/proofs/T04.md": "377b0d1a01cff97068903f2d6901e081070d9830cf2121df2357f3f5f1f428bf",
+    "papers/three-equations/proofs/T05.md": "e1ada7d4cc9cfeb1c913c83fb78be337d81132191af75d861d35f590a29e9479",
+    "papers/three-equations/proofs/T06.md": "72c83d7c7a76395586425e87395aa9863ab945677edb4c7f00ddf55e218a31e1",
+    "papers/three-equations/proofs/T07.md": "5e3ace0541ec2f5ebf54a7e889226d416b53daf3b27f7f1173a762a0bd58ae53",
+    "papers/three-equations/proofs/T08.md": "ac545a8c60d73a41004e63f13610cfb4e3238bf6bfe389004fa4c38f702587c7",
+    "papers/three-equations/proofs/T09.md": "a6690de0531434995559efd06eff43353a96e24bbdee4691df6a0037d3bc3a41",
+    "papers/three-equations/proofs/T20.md": "fb61a7313fa2e5e2e9805d48e1235a78062f72e3468a431c3571c281f5134380",
+    "papers/two-equations/paper.pdf": "5bfb79e3079875b2b9b20b532d8f3ccc304a5865d7fe03bb6ece579941a0fc4f",
+    "papers/two-equations/paper.tex": "178ac601574b3282adbb447f0fecc4e38d7d18e1d34c01e2c12b51ab10800c82",
+    "verification/README.md": "28a91bab53e958e07a7629ec23b5c5a4e371315f59c9c80f69d961de9deb7335"
   }
 }
