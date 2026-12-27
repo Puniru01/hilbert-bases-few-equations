@@ -1,0 +1,5 @@
+# Changelog
+
+## v1.0 · 2026-12-27
+
+First publication of [A sharp determinant bound for Hilbert bases with two equations](papers/two-equations/paper.pdf), manuscript version 1.0. Includes the rank-two bound for arbitrary real tests and the corollary for cones with at most two more inequalities than variables.

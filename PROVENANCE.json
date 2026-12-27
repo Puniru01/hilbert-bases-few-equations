@@ -1,0 +1,31 @@
+{
+  "title": "A sharp determinant bound for Hilbert bases with two equations",
+  "author": "Puniru",
+  "version": "1.0",
+  "date": "2026-12-27",
+  "origin": "Weak Hilbert basis project, rounds 1 and 2",
+  "archived_project_sha256": "a3591e526ee0c18b1bda1bcc292083188a41b25bbfa0a1cff5c29f260fc797e6",
+  "theorem_map": {
+    "Theorem 1": "Section 3, using the prefix bounds of Section 2",
+    "Corollary 2": "Section 4",
+    "Lemmas 3 and 4": "Section 2",
+    "Proposition 5": "Section 3"
+  },
+  "internal_sources_sha256": {
+    "R2-01": "9990aef07348efcbcd7458468d04921a17baeac25c6810a72bf94fd54d471020",
+    "R2-02": "848402735768fa1ba27f96e649b2d64bbd191ae78f2d63e87fe88de49088acb8",
+    "R2-03": "baee2b550928e64ec3e337a8813c371f2e0350c8abc4f54f98e3786139b3bfb5",
+    "R2-04": "5ef718d03ced70b562d1b2bcb87f559bbc584a665f30d00261960a1373a4a5d0"
+  },
+  "published_files_sha256": {
+    "README.md": "8b0deb8757edc870204db757fa8603e85966fb32a1ac20b1e5653e2f3bbcac20",
+    "verification/README.md": "cfdb35f24942e19747d48e794eb5bcd90268c2586213a0dab01b5715d99be302",
+    "papers/two-equations/paper.tex": "178ac601574b3282adbb447f0fecc4e38d7d18e1d34c01e2c12b51ab10800c82",
+    "papers/two-equations/paper.pdf": "5bfb79e3079875b2b9b20b532d8f3ccc304a5865d7fe03bb6ece579941a0fc4f",
+    "CITATION.cff": "b7970db67c85d33f26f60a59c1b949504361c5490d232ab14afda2dce92c2bc7",
+    "CITATIONS.md": "c81edbef5e7548f61f5ae9d8e25d733cdebd5499559056459c3e43fda4c6c678",
+    "CHANGELOG.md": "46e0bfdddf86cb16bd135d6c2625a6e0ddbd612c035ae5d90e64a703a40cf1d3",
+    ".gitignore": "ddef9811c48480c171406672e9364b88356f25b179bd5ab6f67c46d7e8d0d745",
+    ".gitattributes": "3131783d82f971e1a661deab7c0888410a6cdf225968b5a0989816e70a1878c6"
+  }
+}

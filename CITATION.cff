@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the preprint version you consulted."
+title: "A sharp determinant bound for Hilbert bases with two equations"
+authors:
+  - name: "Puniru"
+version: "1.0"
+date-released: 2026-12-27
+url: "https://github.com/Puniru01/hilbert-bases-few-equations"
+preferred-citation:
+  type: unpublished
+  authors:
+    - name: "Puniru"
+  title: "A sharp determinant bound for Hilbert bases with two equations"
+  year: 2026
+  url: "https://github.com/Puniru01/hilbert-bases-few-equations/blob/v1.0/papers/two-equations/paper.pdf"
+  notes: "Research preprint, version 1.0."
